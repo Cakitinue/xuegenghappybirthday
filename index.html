@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>吸管生日快乐</title>
+<meta name="description" content="2027.01.12 —— 吸管生日快乐">
+<meta name="theme-color" content="#F2A3B3">
+<meta property="og:title" content="吸管生日快乐">
+<meta property="og:description" content="2027.01.12 —— 生日快乐">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🎂</text></svg>">
+<link rel="preload" href="font/zcool-kuaile.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css?v=13">
+</head>
+<body class="page-home">
+
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<!-- 小装饰：爱心、小花 -->
+<div class="deco" aria-hidden="true">
+  <svg class="d d1" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.4-7 10-7 10z" fill="#F58BA7"/></svg>
+  <svg class="d d2" viewBox="0 0 40 40">
+    <g fill="#F7B7C8"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g>
+    <circle cx="20" cy="20" r="6" fill="#F6C445"/>
+  </svg>
+  <svg class="d d3" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.4-7 10-7 10z" fill="#F0A0B8" opacity=".85"/></svg>
+  <svg class="d d4" viewBox="0 0 40 40">
+    <g fill="#F9C9D6"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g>
+    <circle cx="20" cy="20" r="6" fill="#F6C445"/>
+  </svg>
+  <svg class="d d5" viewBox="0 0 24 24"><path d="M12 21s-7-4.6-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 5.4-7 10-7 10z" fill="#F3C46B" opacity=".8"/></svg>
+  <svg class="d d6" viewBox="0 0 40 40">
+    <g fill="#FBD3DE"><circle cx="20" cy="9" r="7"/><circle cx="31" cy="17" r="7"/><circle cx="27" cy="30" r="7"/><circle cx="13" cy="30" r="7"/><circle cx="9" cy="17" r="7"/></g>
+    <circle cx="20" cy="20" r="6" fill="#F6C445"/>
+  </svg>
+</div>
+
+<!-- ========== 第一页 ========== -->
+<div class="view view-home" id="viewHome">
+
+  <svg class="bunting" viewBox="0 0 1200 160" aria-hidden="true" preserveAspectRatio="xMidYMin meet">
+    <path d="M0,10 Q600,70 1200,10" fill="none" stroke="#E7A0B4" stroke-width="2" opacity=".6"/>
+    <g stroke="none">
+      <polygon points="43,16 77,16 60,60" fill="#F58BA7"/>
+      <polygon points="163,25 197,25 180,69" fill="#F3C46B"/>
+      <polygon points="283,32 317,32 300,76" fill="#FFF6F1"/>
+      <polygon points="403,37 437,37 420,81" fill="#BFE3D6"/>
+      <polygon points="523,40 557,40 540,84" fill="#EE7F9C"/>
+      <polygon points="643,40 677,40 660,84" fill="#F58BA7"/>
+      <polygon points="763,37 797,37 780,81" fill="#FFF6F1"/>
+      <polygon points="883,32 917,32 900,76" fill="#F3C46B"/>
+      <polygon points="1003,25 1037,25 1020,69" fill="#BFE3D6"/>
+      <polygon points="1123,16 1157,16 1140,60" fill="#EE7F9C"/>
+    </g>
+  </svg>
+
+  <svg class="balloons balloons-l" viewBox="0 0 240 360" aria-hidden="true">
+    <g class="float-a">
+      <path d="M64 122 C64 176 54 220 64 292" stroke="#E7A0B4" stroke-width="1.5" fill="none" opacity=".7"/>
+      <ellipse cx="64" cy="68" rx="42" ry="52" fill="#F7AEC0"/>
+      <ellipse cx="49" cy="49" rx="11" ry="17" fill="#fff" opacity=".55" transform="rotate(-18 49 49)"/>
+      <path d="M59 118 l5 12 5 -12 z" fill="#E98CA2"/>
+    </g>
+    <g class="float-b">
+      <path d="M164 158 C164 206 156 244 164 300" stroke="#E7A0B4" stroke-width="1.5" fill="none" opacity=".65"/>
+      <ellipse cx="164" cy="112" rx="34" ry="42" fill="#F3C46B"/>
+      <ellipse cx="152" cy="97" rx="9" ry="14" fill="#fff" opacity=".55" transform="rotate(-18 152 97)"/>
+      <path d="M160 152 l4 10 4 -10 z" fill="#DFAC4F"/>
+    </g>
+  </svg>
+
+  <svg class="balloons balloons-r" viewBox="0 0 240 360" aria-hidden="true">
+    <g class="float-b">
+      <path d="M176 130 C176 184 166 226 176 296" stroke="#E7A0B4" stroke-width="1.5" fill="none" opacity=".7"/>
+      <ellipse cx="176" cy="74" rx="40" ry="50" fill="#FBD0DA"/>
+      <ellipse cx="162" cy="56" rx="10" ry="16" fill="#fff" opacity=".6" transform="rotate(-18 162 56)"/>
+      <path d="M171 122 l5 12 5 -12 z" fill="#EFB3C4"/>
+    </g>
+    <g class="float-a">
+      <path d="M74 166 C74 212 66 250 74 306" stroke="#E7A0B4" stroke-width="1.5" fill="none" opacity=".65"/>
+      <ellipse cx="74" cy="120" rx="32" ry="40" fill="#BFE3D6"/>
+      <ellipse cx="63" cy="106" rx="8" ry="13" fill="#fff" opacity=".6" transform="rotate(-18 63 106)"/>
+      <path d="M70 158 l4 10 4 -10 z" fill="#9ACBB9"/>
+    </g>
+  </svg>
+
+  <main class="hero">
+    <h1 class="hero-title" id="heroTitle">吸管生日快乐</h1>
+
+    <p class="eyebrow">HAPPY BIRTHDAY · 2027.01.12</p>
+
+    <svg class="cake" viewBox="0 0 220 200" aria-hidden="true">
+      <ellipse cx="110" cy="186" rx="92" ry="9" fill="#C85F79" opacity=".16"/>
+      <rect x="34" y="126" width="152" height="52" rx="14" fill="#FFFBF7"/>
+      <rect x="34" y="126" width="152" height="20" rx="10" fill="#F7AEC0"/>
+      <circle cx="50" cy="145" r="6" fill="#F7AEC0"/>
+      <circle cx="74" cy="145" r="6" fill="#F7AEC0"/>
+      <circle cx="98" cy="145" r="6" fill="#F7AEC0"/>
+      <circle cx="122" cy="145" r="6" fill="#F7AEC0"/>
+      <circle cx="146" cy="145" r="6" fill="#F7AEC0"/>
+      <circle cx="170" cy="145" r="6" fill="#F7AEC0"/>
+      <rect x="62" y="88" width="96" height="40" rx="12" fill="#FFFBF7"/>
+      <rect x="62" y="88" width="96" height="16" rx="8" fill="#F3C46B"/>
+      <circle cx="74" cy="103" r="5" fill="#F3C46B"/>
+      <circle cx="94" cy="103" r="5" fill="#F3C46B"/>
+      <circle cx="114" cy="103" r="5" fill="#F3C46B"/>
+      <circle cx="134" cy="103" r="5" fill="#F3C46B"/>
+      <circle cx="150" cy="103" r="5" fill="#F3C46B"/>
+      <rect x="104" y="54" width="9" height="36" rx="4" fill="#FFFBF7" stroke="#F7AEC0" stroke-width="1.5"/>
+      <rect x="104" y="62" width="9" height="6" fill="#F7AEC0"/>
+      <rect x="104" y="74" width="9" height="6" fill="#F7AEC0"/>
+      <ellipse class="flame" cx="108.5" cy="44" rx="6" ry="10" fill="#F6C445"/>
+      <ellipse cx="108.5" cy="46" rx="3" ry="5" fill="#FFF6E9"/>
+      <g opacity=".9">
+        <rect x="70" y="156" width="6" height="3" rx="1.5" fill="#F3C46B" transform="rotate(18 73 157)"/>
+        <rect x="96" y="164" width="6" height="3" rx="1.5" fill="#BFE3D6" transform="rotate(-14 99 165)"/>
+        <rect x="132" y="158" width="6" height="3" rx="1.5" fill="#EE7F9C" transform="rotate(24 135 159)"/>
+        <rect x="152" y="166" width="6" height="3" rx="1.5" fill="#F3C46B" transform="rotate(-20 155 167)"/>
+      </g>
+    </svg>
+  </main>
+
+  <footer class="site-foot">
+    <p class="foot-line">2027 · 生日快乐</p>
+    <p class="foot-links">
+      <a data-gh href="https://github.com/Cakitinue" target="_blank" rel="noopener">GitHub</a>
+      <span>·</span>
+      <a href="#gallery" data-go="gallery">照片和祝福</a>
+    </p>
+  </footer>
+</div>
+
+<!-- ========== 第二页 ========== -->
+<div class="view view-gallery" id="viewGallery" hidden>
+  <main>
+    <section class="section section-first" id="photos">
+      <div class="wrap">
+        <p class="page-kicker" id="topDate">2027.01.12</p>
+        <p class="sec-label">01 &nbsp;/&nbsp; 照片</p>
+        <h2 class="sec-title" id="galleryTitle">这些瞬间，你还记得吗</h2>
+        <p class="sec-desc" id="galleryIntro"></p>
+        <p class="sec-desc" id="galleryNote"></p>
+
+        <div class="slider" id="slider">
+          <div class="slider-track" id="sliderTrack"></div>
+          <button class="slider-btn sl-prev" id="slPrev" type="button" aria-label="上一张">‹</button>
+          <button class="slider-btn sl-next" id="slNext" type="button" aria-label="下一张">›</button>
+        </div>
+        <div class="slider-dots" id="sliderDots"></div>
+      </div>
+    </section>
+
+    <section class="section" id="letter">
+      <div class="wrap">
+        <p class="sec-label">02 &nbsp;/&nbsp; 一封信</p>
+        <h2 class="sec-title" id="letterTitle">情书</h2>
+
+        <article class="letter" id="letterBody">
+          <p class="letter-to" id="letterTo">薛：</p>
+          <p class="letter-sign" id="letterSign">—— 柴</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p class="foot-line">愿你被这世界温柔以待</p>
+    <p class="foot-links">
+      <a data-gh href="https://github.com/Cakitinue" target="_blank" rel="noopener">GitHub</a>
+      <span>·</span>
+      <a href="#home" data-go="home">回到首页</a>
+    </p>
+  </footer>
+</div>
+
+<a class="switch" id="switchBtn" href="#gallery">照片和祝福 <span class="arw" aria-hidden="true">→</span></a>
+
+<button class="music-fab" id="musicFab" type="button" aria-label="播放生日歌">
+  <span id="fabIcon" aria-hidden="true">♪</span>
+</button>
+
+<div class="lightbox" id="lightbox" hidden>
+  <button class="lb-close" id="lbClose" type="button" aria-label="关闭">×</button>
+  <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+  <img id="lbImg" alt="">
+  <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+  <p class="lb-cap" id="lbCap"></p>
+</div>
+
+<div class="lace" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="config.js?v=13"></script>
+<script src="script.js?v=13"></script>
+</body>
+</html>
