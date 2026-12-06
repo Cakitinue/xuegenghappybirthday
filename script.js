@@ -438,6 +438,35 @@
     function hintOn() { fab.classList.add("hint"); }
     function hintOff() { fab.classList.remove("hint"); clearTimeout(hintTimer); }
 
+    /* 开场层：只有自动播放被浏览器拦下时才出现 */
+    var introEl = $("intro");
+    var introShown = false;
+
+    function showIntro() {
+      if (!introEl || introShown || Song.isPlaying()) return;
+      introShown = true;
+      introEl.hidden = false;
+      requestAnimationFrame(function () { introEl.classList.add("in"); });
+    }
+
+    function hideIntro() {
+      if (!introEl || introEl.hidden) return;
+      introEl.classList.add("out");
+      setTimeout(function () {
+        introEl.hidden = true;
+        introEl.classList.remove("in", "out");
+      }, 460);
+    }
+
+    if (introEl) {
+      introEl.addEventListener("click", function () {
+        hideIntro();
+        hintOff();
+        Song.start();
+        FX.burst(window.innerWidth / 2, window.innerHeight * 0.5, 70);
+      });
+    }
+
     var userPaused = false;
     var resumeOnShow = false;
 
@@ -454,6 +483,7 @@
 
     Song.setOnState(function (v) {
       if (v && bc) bc.postMessage("play");
+      if (v) hideIntro();
     });
 
     if (bc) {
@@ -498,15 +528,16 @@
 
     /* 一进页面就放，能自动就自动 */
     if (cfg.music && cfg.music.autoplay !== false) {
-      Song.start().then(function (ok) { if (!ok) hintOn(); });
+      Song.start().then(function (ok) { if (!ok) { hintOn(); showIntro(); } });
       window.addEventListener("load", function () {
         if (!userPaused && !Song.isPlaying()) Song.start();
       });
       hintTimer = setTimeout(function () {
-        if (!userPaused && !Song.isPlaying()) hintOn();
-      }, 1600);
+        if (!userPaused && !Song.isPlaying()) { hintOn(); showIntro(); }
+      }, 900);
     } else {
       hintOn();
+      showIntro();
     }
 
     /* 切走就安静，切回来接着放 */
