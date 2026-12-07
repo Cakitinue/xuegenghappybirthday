@@ -10,6 +10,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var refreshSlider = function () {};   /* 由 initGallery 赋值 */
+  var forceHome = function () {};       /* 由 initRouter 赋值 */
 
   /* ---------------------------------------------------------
      0. 小工具
@@ -462,6 +463,7 @@
       introEl.addEventListener("click", function () {
         hideIntro();
         hintOff();
+        forceHome();                 /* 不管 URL 带什么 hash，先进第一页 */
         Song.start();
         FX.burst(window.innerWidth / 2, window.innerHeight * 0.5, 70);
       });
@@ -1232,6 +1234,16 @@
       refreshSlider();
     }
     label(current);
+
+    /* 开场层点掉之后，一定回到第一页（手机浏览器有时会记住上次的 #gallery） */
+    forceHome = function () {
+      if (current === "home") {
+        try { history.replaceState({ v: "home" }, "", "#home"); } catch (e) {}
+        return;
+      }
+      try { history.replaceState({ v: "home" }, "", "#home"); } catch (e) {}
+      apply("home", false);
+    };
   }
 
   /* ---------------------------------------------------------
